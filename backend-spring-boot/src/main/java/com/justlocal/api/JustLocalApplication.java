@@ -401,30 +401,6 @@ public class JustLocalApplication {
         }
     }
 
-    public interface UserRepository extends JpaRepository<AppUser, Long> {
-
-        Optional<AppUser> findByPhoneAndRole(String phone, String role);
-
-    }
-
-    public interface MedicineRequestRepository extends JpaRepository<MedicineRequest, Long> {
-
-        List<MedicineRequest> findAllByOrderByCreatedAtDesc();
-
-    }
-
-    public interface PharmacyOfferRepository extends JpaRepository<PharmacyOffer, Long> {
-
-        List<PharmacyOffer> findByRequestId(Long requestId);
-
-    }
-
-    public interface DeliveryOrderRepository extends JpaRepository<DeliveryOrder, Long> {
-
-        List<DeliveryOrder> findAllByOrderByIdDesc();
-
-    }
-
     @RestController
     @RequestMapping("/api/v1")
     public static class PlatformController {
@@ -455,8 +431,8 @@ public class JustLocalApplication {
         }
 
         @GetMapping("/requests")
-        public List<Map<String, Object>> getAllRequestsWithOffers() {
-            List<Map<String, Object>> result = new ArrayList<>();
+        public List> getAllRequestsWithOffers() {
+            List> result = new ArrayList<>();
             for (MedicineRequest r : requestRepo.findAllByOrderByCreatedAtDesc()) {
                 Map<String, Object> dto = new LinkedHashMap<>();
                 dto.put("request", r);
@@ -515,4 +491,20 @@ public class JustLocalApplication {
             return orderRepo.save(order);
         }
     }
+}
+
+interface UserRepository extends JpaRepository<JustLocalApplication.AppUser, Long> {
+    Optional<JustLocalApplication.AppUser> findByPhoneAndRole(String phone, String role);
+}
+
+interface MedicineRequestRepository extends JpaRepository<JustLocalApplication.MedicineRequest, Long> {
+    List<JustLocalApplication.MedicineRequest> findAllByOrderByCreatedAtDesc();
+}
+
+interface PharmacyOfferRepository extends JpaRepository<JustLocalApplication.PharmacyOffer, Long> {
+    List<JustLocalApplication.PharmacyOffer> findByRequestId(Long requestId);
+}
+
+interface DeliveryOrderRepository extends JpaRepository<JustLocalApplication.DeliveryOrder, Long> {
+    List<JustLocalApplication.DeliveryOrder> findAllByOrderByIdDesc();
 }
